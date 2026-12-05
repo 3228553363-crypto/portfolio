@@ -63,7 +63,10 @@ dialog{max-width:min(960px,calc(100% - 30px))}
 .detail-gallery:empty{display:none}
 .detail-gallery figure{margin:0 0 24px}
 .detail-gallery img{width:100%;height:auto;display:block;background:#dddacf}
+.detail-gallery img[hidden]{display:none}
 .detail-gallery figcaption{font-size:.875rem;color:var(--muted);margin-top:8px}
+.detail-gallery figcaption a{display:inline-block;margin-left:12px;text-decoration:underline;text-underline-offset:3px}
+.detail-image-status{padding:12px;color:var(--muted);font-size:.9rem;margin:0}
 @media(max-width:740px){
   .hero h1{font-size:clamp(48px,11.1vw,80px);margin-bottom:21px}
   .hero h1 .name-chinese{display:block;margin-left:.12em}
@@ -309,17 +312,17 @@ dialog{max-width:min(960px,calc(100% - 30px))}
 </dialog>
 <script>
 const projects = [
-  {"name": "荔祈园", "kind": "景观设计", "focus": "95% 42%", "ratio": 1.82, "alt": "荔祈园夜景，金色穹顶和步道灯光倒映在水面", "summary": "以荔枝为主题的园林景观方案。展板呈现从总平面、游览路线和构筑物设计到日夜场景的尺度变化。", "details": [["assets/10f37d4425988565eac8.webp", "总平面与灯光场景展板"], ["assets/9195fd5c03b0c74b4657.webp", "景观布局与节点展板"], ["assets/060ffc0186cac08391e3.webp", "植物与构筑物展板"], ["assets/5723b18755f99290797c.webp", "空间节点与效果图展板"]], "image": "assets/812978effb1e87153b2f.webp"},
-  {"name": "数智棋境", "kind": "文创 IP 与桌游", "focus": "50% 50%", "ratio": 1.64, "alt": "《数智棋境》展板中的绿色桌游地图", "summary": "从岭南醒狮与粤剧行当提取脸谱配色和盔头形制，设计潮玩角色、周边和桌游地图。担任主创设计师。", "details": [["assets/a94331cb4d64ecf0f425.webp", "完整展板：角色、周边、地图与游戏道具"]], "image": "assets/4603acd1914191aba4a3.webp"},
-  {"name": "望山隅·高原栖居民宿", "kind": "民宿空间设计", "focus": "61% 50%", "ratio": 1.75, "alt": "山间薄雾中的高原民宿建筑群", "summary": "结合高原地形与民俗居住习惯梳理空间序列、院落关系和功能分区。负责方案设计与效果表现。", "details": [["assets/aa09de7b6e0f32531db4.webp", "场地调研与整体方案"], ["assets/9b3675febeb3e9a70c2b.webp", "空间布局与构造分析"], ["assets/4b62a89e5f7d1f690008.webp", "建筑与空间设计展板"], ["assets/9b0253f5d317e7dafc9c.webp", "室内场景与效果表现"]], "image": "assets/9faaf58e91d51331889d.webp"},
-  {"id": "project-mingyan", "name": "明宴四时", "kind": "文旅景观与 IP 设计", "focus": "33% 38%", "ratio": 1.53, "alt": "《明宴四时》展板上方的水岸、灯笼与柿林手绘总览", "summary": "以「明柿共生」为设计理念，将明代文化与柿子产业融入四季文旅体验。方案结合场地规划、角色 IP 与 AI 辅助场景设计，串联集市、主题民宿、采摘与节令活动。", "image": "assets/8a44b9f19980e6f19c7a.webp", "details": [["assets/545391ada279a095f29f.webp", "完整展板 · 场地分析、四季场景、角色 IP 与效果图"]], "award": {"href": "#award-mingyan", "label": "查看获奖记录 ·「智绘未来」AI+空间设计大赛三等奖"}},
-  {"name": "破茧", "kind": "影像叙事与视觉设计", "focus": "52% 45%", "ratio": 0.745, "alt": "《破茧》竖版海报，人物、暗色走廊与蝶翼叠合", "summary": "用蝴蝶意象与走廊空间构建悬疑叙事，完成角色与场景设定、片头、海报视觉和剪辑合成。", "details": [["assets/7819083dfaea93651bac.webp", "片头主画面"], ["assets/b359738e4437cb8b05ad.webp", "菜单界面设定"], ["assets/a101a6bd527e3cc4a886.webp", "设置界面设定"]], "image": "assets/621ff9a7c117ed5d4075.webp"},
-  {"name": "室内设计", "kind": "住宅室内设计", "focus": "63% 50%", "ratio": 1.66, "alt": "钢琴、木质桌面与圆形隔窗构成的室内渲染画面", "summary": "一组住宅空间效果表现，展示客厅、餐厅与卧室在家具布置、木饰面和自然采光上的处理。", "details": [["assets/33c1e03748ba32340e3d.webp", "客厅效果图"], ["assets/a9a68322053e291d5dfa.webp", "餐厅效果图"], ["assets/cddadd7da85db45d949d.webp", "卧室效果图"]], "image": "assets/97646da84b10c5b0b4dd.webp"},
-  {"name": "江小葵 IP 设计", "kind": "角色与文创设计", "focus": "50% 48%", "ratio": 0.88, "alt": "头戴金色盔帽、手持绿色圆形道具的江小葵角色", "summary": "从角色造型、转面与色彩出发，延展到插画与文创应用，建立以江小葵为核心的视觉形象。", "details": [["assets/cc1c7f41b86813e98b31.webp", "角色造型与多角度表现"], ["assets/a0b9b14ff56d1a9eb288.webp", "IP 设计与文创延展"], ["assets/be45fad250c82d801a21.webp", "文创应用与场景展示"]], "image": "assets/ee12cb167fc6b12a4d6d.webp"},
-  {"name": "鹭舞三江·织带承章", "kind": "非遗视觉与空间呈现", "focus": "59% 50%", "ratio": 1.76, "alt": "织带纹样构成的空间装置倒映在水面", "summary": "梳理三江壮族织带的纹样结构、配色与水系肌理，结合白鹭意象构建模块化图形。负责主视觉与展板设计。", "details": [["assets/9e500d5a335c53c4dd58.webp", "整体空间效果与设计研究"], ["assets/2a98e6906036f05bc9ec.webp", "纹样、结构与节点分析"], ["assets/7b6cf4b4b577eb9d35e8.webp", "场景渲染与完整展板"]], "image": "assets/363cb1bea7da4064e6d0.webp"},
-  {"name": "简筑载史·光风承韵", "kind": "建筑与文化展示", "focus": "50% 57%", "ratio": 0.74, "alt": "文化建筑海报，折曲屋顶下的建筑体量在蓝天前展开", "summary": "以建筑形体和文化展示空间为线索，呈现建筑外观、总平布局、展陈动线与室内效果。", "details": [["assets/dd31b158b61908882133.webp", "建筑概念与场地分析"], ["assets/70adf2f96c18b31c4b66.webp", "总平面与建筑系统"], ["assets/81bd1d5642a0f5d2f072.webp", "平面、剖面与室内效果"], ["assets/230d4932d13f738668a6.webp", "展陈空间与节点表现"]], "image": "assets/a0b5c720ee0eba8cb9e0.webp"},
-  {"name": "建筑设计", "kind": "建筑效果表现", "focus": "59% 53%", "ratio": 1.8, "alt": "紫色花树和山体环绕的浅色建筑斜侧渲染图", "summary": "通过正立面、斜侧透视和日夜光照对照，呈现建筑体量与庭院、山体及周边植被的关系。", "details": [["assets/f812841a99e68111a67f.webp", "晴天鸟瞰"], ["assets/73c250ab8d99dbb4e295.webp", "正立面与前场景观"], ["assets/20338dd8aa72e85ef720.webp", "傍晚渲染"]], "image": "assets/774caf75db8bc88e90bf.webp"},
-  {"name": "绿脉生息，城中再野", "kind": "城市公共景观", "focus": "52% 50%", "ratio": 1.72, "alt": "《绿脉生息，城中再野》的林下步道与花境效果图", "summary": "以河源东江公园为场地，结合现状调研、功能分区和植物设计，组织沿江步道、活动空间与花境。", "details": [["assets/5cd135fe2199b1b364b2.webp", "汇报封面"], ["assets/7df5a544a8974196cefa.webp", "总体平面与功能节点"], ["assets/94888d0acbc57d0b234a.webp", "林下步道与群落设计"], ["assets/640f2ab751bc5a7384ca.webp", "花境效果表现"], ["assets/4ed155c819dde2585288.webp", "广场效果表现"]], "image": "assets/445cb129146c45a0caf0.webp"},
+  {"name":"荔祈园","kind":"景观设计","focus":"95% 42%","ratio":1.82,"alt":"荔祈园夜景，金色穹顶和步道灯光倒映在水面","summary":"以荔枝为主题的园林景观方案。展板呈现从总平面、游览路线和构筑物设计到日夜场景的尺度变化。","details":[["assets/10f37d4425988565eac8.webp","总平面与灯光场景展板","assets/cb8b1e37e763ecc7f861.webp",880,1244],["assets/9195fd5c03b0c74b4657.webp","景观布局与节点展板","assets/b26472608615c403097e.webp",880,1244],["assets/060ffc0186cac08391e3.webp","植物与构筑物展板","assets/8fb53ab2933fa14d5860.webp",880,1244],["assets/5723b18755f99290797c.webp","空间节点与效果图展板","assets/67c370c482eebdb616ca.webp",880,1244]],"image":"assets/812978effb1e87153b2f.webp"},
+  {"name":"数智棋境","kind":"文创 IP 与桌游","focus":"50% 50%","ratio":1.64,"alt":"《数智棋境》展板中的绿色桌游地图","summary":"从岭南醒狮与粤剧行当提取脸谱配色和盔头形制，设计潮玩角色、周边和桌游地图。担任主创设计师。","details":[["assets/a94331cb4d64ecf0f425.webp","完整展板：角色、周边、地图与游戏道具","assets/f8774805e90388983b60.webp",880,1526]],"image":"assets/4603acd1914191aba4a3.webp"},
+  {"name":"望山隅·高原栖居民宿","kind":"民宿空间设计","focus":"61% 50%","ratio":1.75,"alt":"山间薄雾中的高原民宿建筑群","summary":"结合高原地形与民俗居住习惯梳理空间序列、院落关系和功能分区。负责方案设计与效果表现。","details":[["assets/aa09de7b6e0f32531db4.webp","场地调研与整体方案","assets/511a6f50de2c09793d04.webp",880,1244],["assets/9b3675febeb3e9a70c2b.webp","空间布局与构造分析","assets/e933fb9c6d9248b85e7c.webp",880,1244],["assets/4b62a89e5f7d1f690008.webp","建筑与空间设计展板","assets/f8e023a0879ca1f09ab8.webp",880,1244],["assets/9b0253f5d317e7dafc9c.webp","室内场景与效果表现","assets/91923bc9c0dd1b954427.webp",880,1244]],"image":"assets/9faaf58e91d51331889d.webp"},
+  {"id":"project-mingyan","name":"明宴四时","kind":"文旅景观与 IP 设计","focus":"33% 38%","ratio":1.53,"alt":"《明宴四时》展板上方的水岸、灯笼与柿林手绘总览","summary":"以「明柿共生」为设计理念，将明代文化与柿子产业融入四季文旅体验。方案结合场地规划、角色 IP 与 AI 辅助场景设计，串联集市、主题民宿、采摘与节令活动。","image":"assets/8a44b9f19980e6f19c7a.webp","details":[["assets/545391ada279a095f29f.webp","完整展板 · 场地分析、四季场景、角色 IP 与效果图","assets/a3e50811b345e08a828b.webp",620,1378]],"award":{"href":"#award-mingyan","label":"查看获奖记录 ·「智绘未来」AI+空间设计大赛三等奖"}},
+  {"name":"破茧","kind":"影像叙事与视觉设计","focus":"52% 45%","ratio":0.745,"alt":"《破茧》竖版海报，人物、暗色走廊与蝶翼叠合","summary":"用蝴蝶意象与走廊空间构建悬疑叙事，完成角色与场景设定、片头、海报视觉和剪辑合成。","details":[["assets/7819083dfaea93651bac.webp","片头主画面","assets/a07179d03c93fd401b8a.webp",880,502],["assets/b359738e4437cb8b05ad.webp","菜单界面设定","assets/463e4100ba1856f6755f.webp",880,500],["assets/a101a6bd527e3cc4a886.webp","设置界面设定","assets/21b0086c73babc865b89.webp",880,491]],"image":"assets/621ff9a7c117ed5d4075.webp"},
+  {"name":"室内设计","kind":"住宅室内设计","focus":"63% 50%","ratio":1.66,"alt":"钢琴、木质桌面与圆形隔窗构成的室内渲染画面","summary":"一组住宅空间效果表现，展示客厅、餐厅与卧室在家具布置、木饰面和自然采光上的处理。","details":[["assets/33c1e03748ba32340e3d.webp","客厅效果图","assets/f79602aeba2bb23c0444.webp",880,495],["assets/a9a68322053e291d5dfa.webp","餐厅效果图","assets/2b443c0f68e8ced1b54b.webp",880,495],["assets/cddadd7da85db45d949d.webp","卧室效果图","assets/248507d0949fb2357a9d.webp",880,495]],"image":"assets/97646da84b10c5b0b4dd.webp"},
+  {"name":"江小葵 IP 设计","kind":"角色与文创设计","focus":"50% 48%","ratio":0.88,"alt":"头戴金色盔帽、手持绿色圆形道具的江小葵角色","summary":"从角色造型、转面与色彩出发，延展到插画与文创应用，建立以江小葵为核心的视觉形象。","details":[["assets/cc1c7f41b86813e98b31.webp","角色造型与多角度表现","assets/9945a92aef1948055348.webp",880,1131],["assets/a0b9b14ff56d1a9eb288.webp","IP 设计与文创延展","assets/f19cf1c1cf657a4ce09a.webp",880,1320],["assets/be45fad250c82d801a21.webp","文创应用与场景展示","assets/88d47a06baa2c89f9e60.webp",880,1257]],"image":"assets/ee12cb167fc6b12a4d6d.webp"},
+  {"name":"鹭舞三江·织带承章","kind":"非遗视觉与空间呈现","focus":"59% 50%","ratio":1.76,"alt":"织带纹样构成的空间装置倒映在水面","summary":"梳理三江壮族织带的纹样结构、配色与水系肌理，结合白鹭意象构建模块化图形。负责主视觉与展板设计。","details":[["assets/9e500d5a335c53c4dd58.webp","整体空间效果与设计研究","assets/5fd51b6d3cfa8698e167.webp",880,1244],["assets/2a98e6906036f05bc9ec.webp","纹样、结构与节点分析","assets/dc2697a6d7158747a0a6.webp",880,1244],["assets/7b6cf4b4b577eb9d35e8.webp","场景渲染与完整展板","assets/2b3f874c20269bca302d.webp",880,1244]],"image":"assets/363cb1bea7da4064e6d0.webp"},
+  {"name":"简筑载史·光风承韵","kind":"建筑与文化展示","focus":"50% 57%","ratio":0.74,"alt":"文化建筑海报，折曲屋顶下的建筑体量在蓝天前展开","summary":"以建筑形体和文化展示空间为线索，呈现建筑外观、总平布局、展陈动线与室内效果。","details":[["assets/dd31b158b61908882133.webp","建筑概念与场地分析","assets/6ba2bd1dc4d11e1bd5d8.webp",880,1244],["assets/70adf2f96c18b31c4b66.webp","总平面与建筑系统","assets/76e81ad3720d306a7fbe.webp",880,1244],["assets/81bd1d5642a0f5d2f072.webp","平面、剖面与室内效果","assets/020d849074e8ca931f21.webp",880,1244],["assets/230d4932d13f738668a6.webp","展陈空间与节点表现","assets/8a5bbe3ea45f1cc4d666.webp",880,1244]],"image":"assets/a0b5c720ee0eba8cb9e0.webp"},
+  {"name":"建筑设计","kind":"建筑效果表现","focus":"59% 53%","ratio":1.8,"alt":"紫色花树和山体环绕的浅色建筑斜侧渲染图","summary":"通过正立面、斜侧透视和日夜光照对照，呈现建筑体量与庭院、山体及周边植被的关系。","details":[["assets/f812841a99e68111a67f.webp","晴天鸟瞰","assets/b8a0c0ae6986c585e637.webp",880,495],["assets/73c250ab8d99dbb4e295.webp","正立面与前场景观","assets/14c342ba9c634bcd1c9e.webp",880,495],["assets/20338dd8aa72e85ef720.webp","傍晚渲染","assets/59ad98799a640adafcf4.webp",880,495]],"image":"assets/774caf75db8bc88e90bf.webp"},
+  {"name":"绿脉生息，城中再野","kind":"城市公共景观","focus":"52% 50%","ratio":1.72,"alt":"《绿脉生息，城中再野》的林下步道与花境效果图","summary":"以河源东江公园为场地，结合现状调研、功能分区和植物设计，组织沿江步道、活动空间与花境。","details":[["assets/5cd135fe2199b1b364b2.webp","汇报封面","assets/028af5c9173047e781de.webp",880,495],["assets/7df5a544a8974196cefa.webp","总体平面与功能节点","assets/01ea5602a86c3e6dd0a3.webp",880,495],["assets/94888d0acbc57d0b234a.webp","林下步道与群落设计","assets/b86ad186b0bc1a2eff08.webp",880,495],["assets/640f2ab751bc5a7384ca.webp","花境效果表现","assets/7e293c00f6d827d684d1.webp",880,495],["assets/4ed155c819dde2585288.webp","广场效果表现","assets/cc44567c1ed8bc64e55d.webp",880,495]],"image":"assets/445cb129146c45a0caf0.webp"},
 ];
 const gallery = document.querySelector('.masonry');
 const hero = document.querySelector('.hero');
@@ -358,19 +361,42 @@ function openProject(project, button) {
   }
   const details = dialog.querySelector('.detail-gallery');
   details.replaceChildren();
-  for (const [src, description] of project.details) {
+  const images = [];
+  for (const [src, description, preview = src, width, height] of project.details) {
     const figure = document.createElement('figure');
     const image = new Image();
     const caption = document.createElement('figcaption');
-    image.src = src;
+    const status = document.createElement('p');
+    status.className = 'detail-image-status';
+    status.textContent = '图片加载中…';
     image.alt = `${project.name} · ${description}`;
-    image.loading = 'lazy';
+    image.decoding = 'async';
+    if (width && height) {
+      image.width = width;
+      image.height = height;
+    }
     caption.textContent = description;
-    figure.append(image, caption);
+    if (!src.startsWith('data:')) {
+      const original = document.createElement('a');
+      original.href = src;
+      original.target = '_blank';
+      original.rel = 'noopener';
+      original.textContent = '查看高清图';
+      original.setAttribute('aria-label', `查看高清图 · ${description}（新标签页）`);
+      caption.append(original);
+    }
+    image.addEventListener('load', () => status.remove(), { once: true });
+    image.addEventListener('error', () => {
+      status.textContent = '图片加载失败';
+      image.hidden = true;
+    }, { once: true });
+    figure.append(status, image, caption);
     details.append(figure);
+    images.push([image, preview]);
   }
   dialog.showModal();
   dialog.scrollTop = 0;
+  for (const [image, preview] of images) image.src = preview;
 }
 
 function start() {
